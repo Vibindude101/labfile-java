@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Data Form</title>
+    <script>
+        function displayData(event) {
+            event.preventDefault(); // Stop form from refreshing page
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var gender = document.querySelector('input[name="gender"]:checked').value;
+            var hobbies = [];
+            document.querySelectorAll('input[name="hobby"]:checked').forEach(function(cb) {
+                hobbies.push(cb.value);
+            });
+            var output = "<h3>Submitted Data:</h3>";
+            output += "<p>Name: " + name + "</p>";
+            output += "<p>Email: " + email + "</p>";
+            output += "<p>Gender: " + gender + "</p>";
+            output += "<p>Hobbies: " + hobbies.join(', ') + "</p>";
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+</head>
+<body>
+    <h2>User Registration Form</h2>
+    <form onsubmit="displayData(event)">
+        Name: <input type="text" id="name" required><br><br>
+        Email: <input type="email" id="email" required><br><br>
+        Gender:
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female" required> Female</label><br><br>
+        Hobbies:
+        <label><input type="checkbox" name="hobby" value="Reading"> Reading</label>
+        <label><input type="checkbox" name="hobby" value="Sports"> Sports</label>
+        <label><input type="checkbox" name="hobby" value="Music"> Music</label>
+        <label><input type="checkbox" name="hobby" value="Traveling"> Traveling</label><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    <div id="result"></div>
+</body>
+</html>

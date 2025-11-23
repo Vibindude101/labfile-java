@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Formatting Demo</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 20px;
+        }
+        th, td {
+            border: 2px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>Table with Rowspan, Colspan, Borders</h2>
+    <table>
+        <tr>
+            <th rowspan="2">Name</th>
+            <th colspan="2">Marks</th>
+            <th rowspan="2">Total</th>
+        </tr>
+        <tr>
+            <th>Math</th>
+            <th>Science</th>
+        </tr>
+        <tr>
+            <td>Alice</td>
+            <td>88</td>
+            <td>91</td>
+            <td>179</td>
+        </tr>
+        <tr>
+            <td>Bob</td>
+            <td colspan="2">89<sup>*</sup> (Absent for Science)</td>
+            <td>89</td>
+        </tr>
+        <tr>
+            <td>Charlie</td>
+            <td>72</td>
+            <td>85</td>
+            <td>157</td>
+        </tr>
+    </table>
+</body>
+</html>
